@@ -43,7 +43,8 @@ class Apprise(Channel):
         """
         assert isinstance(message, AppriseMessage)
         ap = apprise.Apprise()
-        ap.add(self.url)
+        if not ap.add(self.url):
+            return False, "Apprise url is invalid."
         # attach
         if message.attach:
             attach = self._handle_attach(message.attach)
@@ -51,12 +52,13 @@ class Apprise(Channel):
             attach = None
 
         try:
-            ap.notify(
+            if ap.notify(
                 body=message.render_message(),
                 title=message.title,
                 attach=attach,
-            )
-            return True, ""
+            ):
+                return True, ""
+            return False, "Apprise failed to send the notification, see logs for details."
         except Exception as e:
             return False, str(e)
         finally:
