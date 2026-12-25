@@ -1,5 +1,5 @@
 pre-commit:
-	poetry run pre-commit run
+	uv run pre-commit run
 
 run:
 	python main.py
