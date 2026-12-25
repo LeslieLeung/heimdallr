@@ -13,6 +13,13 @@ from heimdallr.shared.config import config
 logger = logging.getLogger(__name__)
 
 
+def mask_token(token: str) -> str:
+    # Short tokens are hidden entirely, since their ends would reveal most of the value.
+    if len(token) < 12:
+        return "***"
+    return f"{token[:3]}***{token[-3:]}"
+
+
 async def serve_channels_async(key: str, title: str = "", body: str = "", **kwargs) -> Dict[str, Any]:
     raise_exception_on_error = kwargs.pop("raise_exception_on_error", False)
     # log the caller of this function
@@ -22,7 +29,7 @@ async def serve_channels_async(key: str, title: str = "", body: str = "", **kwar
         group = config.get_group(key)
     except AuthException as e:
         return Response(code=-1, message=str(e)).render()
-    logger.info(f"group: {group.name}, token: {group.token}")
+    logger.info(f"group: {group.name}, token: {mask_token(group.token)}")
     errors: Dict[str, str] = {}
     async with asyncio.TaskGroup() as tg:
         for chan in group.channels:
