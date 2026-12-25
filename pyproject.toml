@@ -1,35 +1,33 @@
-[tool.poetry]
+[project]
 name = "heimdallr"
-version = "v1.2.4"
+version = "1.2.4"
 description = ""
-authors = ["Leslie Leung <lesily9@gmail.com>"]
+authors = [{ name = "Leslie Leung", email = "lesily9@gmail.com" }]
 license = "GPL-3.0"
 readme = "README.md"
-package-mode = false
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.168.5,<0.169.0",
+    "uvicorn>=0.58.0,<0.59.0",
+    "requests>=2.34.2,<3.0.0",
+    "python-multipart>=0.0.37,<0.0.38",
+    "environs>=15.3.1,<16.0.0",
+    "types-requests>=2.33.0.20261030,<3.0.0",
+    "apprise>=2.4.0,<3.0.0",
+    "filetype>=1.2.0,<2.0.0",
+]
 
-[tool.poetry.dependencies]
-python = "^3.11"
-fastapi = "^0.116.0"
-uvicorn = "^0.35.0"
-requests = "^2.32.0"
-python-multipart = "^0.0.20"
-environs = "^14.0.0"
-types-requests = "^2.31.0.20240125"
-apprise = "^1.7.4"
-filetype = "^1.2.0"
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0,<5.0.0",
+    "black>=26.12.0,<27.0.0",
+    "isort>=9.0.2,<10.0.0",
+    "autoflake>=2.4.0,<3.0.0",
+    "memray>=1.21.0,<2.0.0",
+]
 
-
-[tool.poetry.group.dev.dependencies]
-pre-commit = "^4.0.0"
-black = "^25.0.0"
-isort = "^6.0.0"
-autoflake = "^2.2.1"
-memray = "^1.11.0"
+[tool.uv]
+package = false
 
 [tool.isort]
 profile = "black"
-
-
-[build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"

@@ -3,11 +3,12 @@ WORKDIR /app
 
 RUN adduser --disabled-password --gecos '' appuser
 
-RUN pip install poetry && poetry config virtualenvs.create false
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /bin/
 
 # dependencies
-COPY pyproject.toml poetry.lock ./
-RUN poetry install --without dev
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-dev --no-cache --no-build
+ENV PATH="/app/.venv/bin:$PATH"
 
 USER appuser
 COPY heimdallr ./heimdallr
