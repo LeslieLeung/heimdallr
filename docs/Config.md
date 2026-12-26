@@ -89,6 +89,7 @@ channel_4_WECOM_WEBHOOK_KEY=<YOUR_WECOM_WEBHOOK_KEY>
 | 飞书/Lark Webhook | lark_webhook                          |
 | 钉钉自定义机器人  | dingtalk_webhook                      |
 | Quote0/MindReset  | quote0                                |
+| WxPusher          | wxpusher                              |
 
 
 #### 渠道配置后缀
@@ -130,7 +131,24 @@ channel_4_WECOM_WEBHOOK_KEY=<YOUR_WECOM_WEBHOOK_KEY>
 | `PUSHME_PUSH_KEY`       | PushMe    | PushMe 的推送密钥                                                                                                                                                                    |
 | `QUOTE0_DEVICE_ID`      | Quote0    | Quote0 (MindReset) 的设备ID，见 [Quote0 API](https://dot.mindreset.tech/docs/server/text_api)                                                                                        |
 | `QUOTE0_API_KEY`        | Quote0    | Quote0 (MindReset) 的API密钥                                                                                                                                                         |
-| `QUOTE0_BASE_URL`       | Quote0    | Quote0 (MindReset) 的服务端地址，默认 https://dot.mindreset.tech
+| `QUOTE0_BASE_URL`       | Quote0    | Quote0 (MindReset) 的服务端地址，默认 https://dot.mindreset.tech |
+| `WXPUSHER_SPT`          | WxPusher  | 一个个人推送令牌，见下方配置示例 |
+
+### WxPusher
+
+按[个人推送教程](https://wxpusher.zjiecode.com/docs/spt.html?utm_source=heimdallr&utm_medium=integration&utm_campaign=heimdallr-spt&utm_content=guide-spt#get)为自己的收件端获取一个 SPT。下面的示例使用独立分组。
+
+```dotenv
+ENABLED_GROUPS=personal
+personal_TOKEN=<YOUR_GROUP_TOKEN>
+personal_ENABLED_CHANNELS=phone
+phone_TYPE=wxpusher
+phone_WXPUSHER_SPT=<YOUR_PERSONAL_PUSH_TOKEN>
+```
+
+已有分组时把 `phone` 追加到目标分组的 `ENABLED_CHANNELS` 即可。请将 SPT 保存在服务端，关闭调试日志，限制配置和日志的访问权限。调用网关时使用分组令牌，勿把 SPT 填入请求。
+
+在获得授权的分组中先给自己发送一条不含敏感信息的测试通知，核对手机收件。此渠道会将标题和正文以纯文本发给 WxPusher，不转发附件。服务端接受请求后仍需在设备上确认收件。
 
 
 ## 腾讯云 Serverless 环境变量设置
