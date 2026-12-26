@@ -20,6 +20,7 @@ from heimdallr.channel.wecom import (
     WecomWebhook,
     WecomWebhookMessage,
 )
+from heimdallr.channel.wxpusher import WxPusher, WxPusherMessage
 from heimdallr.config.config import get_config_str
 from heimdallr.config.definition import SUFFIX_TYPE
 from heimdallr.exception import ParamException
@@ -42,6 +43,7 @@ CHANNEL_DINGTALK_WEBHOOK = "dingtalk_webhook"
 CHANNEL_APPRISE = "apprise"
 CHANNEL_PUSHME = "pushme"
 CHANNEL_QUOTE0 = "quote0"
+CHANNEL_WXPUSHER = "wxpusher"
 
 
 def _get_channel_type_by_name(name: str) -> str:
@@ -89,6 +91,8 @@ def build_channel(name: str) -> Channel:
         return Pushme(name, channel_type)
     elif channel_type == CHANNEL_QUOTE0:
         return Quote0(name, channel_type)
+    elif channel_type == CHANNEL_WXPUSHER:
+        return WxPusher(name, channel_type)
     else:
         raise ParamException(f"Channel {name} type {channel_type} not supported.")
 
@@ -129,5 +133,7 @@ def build_message(name: str, title: str, body: str, **kwargs) -> Message:
         return PushmeMessage(title, body, **kwargs)
     elif channel_type == CHANNEL_QUOTE0:
         return Quote0Message(title, body, **kwargs)
+    elif channel_type == CHANNEL_WXPUSHER:
+        return WxPusherMessage(title, body, **kwargs)
     else:
         raise ParamException(f"Channel type {channel_type} not supported.")
